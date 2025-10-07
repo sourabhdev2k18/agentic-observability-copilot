@@ -1,0 +1,5 @@
+1. [AWS-Cloudwatch-MCP](https://github.com/hyorimitsu/mcp-amazon-cloudwatch-logs)
+2. [Azure-MCP](https://github.com/Azure/azure-mcp)
+3. [Salesforce-MCP](https://github.com/JereSalguero30/mcp-server-salesforce)
+4. [Grafana-MCP](https://github.com/grafana/mcp-grafana)
+5. [Kubernetes-MCP](https://github.com/Flux159/mcp-server-kubernetes)

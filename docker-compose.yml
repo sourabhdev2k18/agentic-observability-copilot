@@ -1,0 +1,35 @@
+
+name: observability-copilot
+
+services:
+  observability-copilot:
+    # Build the image from the Dockerfile in the current directory.
+    build:
+      context: .
+      dockerfile: Dockerfile
+      no_cache: true
+      args:
+        - GOOGLE_API_KEY
+
+    # Set the image name to be created after the build.
+    image: observability-copilot
+
+    # Set the name of the running container.
+    container_name: observability-copilot-service
+
+    # Map port 3002 on your local machine to port 3002 in the container.
+    ports:
+      - "3002:3002"
+
+    # Mount volumes to provide necessary configuration.
+    volumes:
+       - ~/.kube:/app/.kube:ro
+      
+    environment:
+      - GOOGLE_API_KEY=${GOOGLE_API_KEY}
+      - REDIS_URL=${REDIS_URL}
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+
+    # automatically unless it has been explicitly stopped.
+    restart: unless-stopped
+    
